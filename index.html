@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Gita chant</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06343c">
+<meta name="apple-mobile-web-app-title" content="Gita chant">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0BAMAAADP4xsBAAAAGFBMVEX/093/n7bjdJB8Wm0HNDwGNDwFNDwBMjkU867LAAAEU0lEQVR42u2av3bbNhTGP7A9neIIoLw0sVKL7tA259hlPHRopr5DHzNPUNttukZKZM+yxDRDM0QCGA3WEBEdZEUECZCARJ4MhRfJuOQPl9/9AxA2+R1t/QTwaI/2aI/2aI/2aI/2aI/2aI/2aI9uCB0ct4bu3bSFJrPhcUto9mZOWkI/GGUv20EHQ8BFEQd0bwSsbtpAk7kA5JS2gX4NALdtoI9GALD6u3l0MFx/2gfSiI4KT/4wWX9mb4sXuqKDwT+Ke2SLVuYMoiF19Xo+vunn0Zebb4M8Kuz98cYZjfngul8MYjGQ4cHl1F1rgezVVVQMohrIaPwigXRFHwCQk8tNMGmyNWX3PYpEg4kAcG1AfG0YpwKAvJWHpwkAPMijXz4BgKB3MQEASXbL68k6mHk97hUJe1eT/Upm/uqvPnAwyo+troHw04tpza0mQT4HR46z36YdodjSTjiefB4SD3ctdDm5ii7VoUGUIzt7nWffypE6srqY7NFDlGy9LVpfqxXghCYj+9VkRd3QstIv1Up3DSN0pSz20FrYCyL3WGWEPe7Let2puzU/deqEzly2pMnOgogaFRwFoS5ek53b065xDtyi7jLLF31NErs+l6ZfMzB8cvIvAgevRTOGWQLupPWHC4YgBudmNGPAUAopHMPIJQeZEXoOBb9Fh3Soey7jJGqblhxzDoZzOS2hg7Hge6YEBwcnsShliORNZBzntJR8WdxMNhPRWsl0Nei0GXRHU40L2ogeZ7pCbwat6yEyblbqPLoZrXVoJY4u5x6Kkh1tU9XHkdgAdVHMoyVtsmBUdNxoFC2qkTot44YFLN1tt0AMu648ev96zEdRFcQlReqvzaP376vdxOQ10X6t848aLlXQH/cUm3xnRKdaB0i11PlH7RjR0jpixGKnpaLjHRoU1ddisRpT28Kjta8pRfSC1gfenEpKwZR6CHVWxHyHilaKpiJH9KZuUuU1gU3VGCy0cuv+jtq4rTeQ0+q3AmrhNqm9XIdWO5TBbcNwQeqS10pmE1qdCISas7qMXhzrH10rgtrozmrQhZ7NyhiiMer0KC+7KfRsUpqDVVW5Dq0qkgPQwhQFckmPMrq0ijGVufmNVa1dhn1IWmxGGwrNTcBKF3UsXqQ1Wwa2pVKty6Wup0dnzzQdm91jidZlACeJzev/u76mdzJGQQAKwpjGHJ5avf5nMdedJhAmZUr0ywvpJnaHFlq3AZCTZ4bdBNM4ja+eao46upnW7eh5tJRLneXozhKNux//LRPCo3jKH/+wLM9Kvn+ytEVj8XORzR79+s174O7j0yWWRfLpe1ij5aKzXCrg599O1wP88U8qnIS/JLYHRACQHfb/lGLTldm53J7gz+cndMi3xsMzw586iOkf0oPj2VQAIDSIZfHmkM4SKQCQMM4SOKLX50XrIw5XY6UgNXfVGFs6D/Foj/Zoj/Zoj/Zoj/Zoj/Zoj/Zoj/bo/xH6P7O8Pwb2TFwEAAAAAElFTkSuQmCC">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#06343c;--deep:#04262c;--ink:#f2f7f3;--soft:#a9c9c8;--pink:#ff9db5}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,system-ui,sans-serif;touch-action:manipulation}
+main{min-height:100dvh;max-width:520px;margin:auto;display:flex;flex-direction:column;gap:20px;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom))}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:14px;color:var(--soft)}
+select{display:block;width:100%;margin-top:4px;height:76px;border:0;border-radius:16px;background:var(--deep);color:var(--ink);font:600 44px/1 -apple-system,system-ui,sans-serif;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none}
+#text{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;font:clamp(19px,5.6vw,25px)/1.75 "Tiro Devanagari Sanskrit","Kohinoor Devanagari",serif;white-space:pre-line}
+#note{min-height:24px;text-align:center;font-size:15px;color:var(--soft)}
+.keys{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:12px}
+button{border:0;color:inherit;font:inherit;cursor:pointer}
+.keys button{height:92px;border-radius:24px;background:var(--deep);display:grid;place-items:center}
+.keys #play{background:var(--pink);color:#3a0a18}
+.keys svg{width:36px;height:36px;fill:currentColor}
+.keys button:active{opacity:.7}
+.mode{display:grid;grid-template-columns:repeat(3,1fr);background:var(--deep);border-radius:14px;padding:4px}
+.mode button{min-height:44px;border-radius:11px;background:none;color:var(--soft);font-size:15px}
+.mode [aria-pressed=true]{background:var(--ink);color:var(--deep);font-weight:600}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+</style></head><body>
+<main>
+<div class="pick"><label>Chapter<select id="ch"></select></label><label>Verse<select id="vs"></select></label></div>
+<div id="text" lang="sa"></div>
+<div id="note" role="status"></div>
+<div class="keys">
+<button id="prev" aria-label="Previous verse"><svg viewBox="0 0 24 24"><path d="M5 4h3v16H5zM20 4v16L9 12z"/></svg></button>
+<button id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path id="ico" d="M7 4v16l13-8z"/></svg></button>
+<button id="next" aria-label="Next verse"><svg viewBox="0 0 24 24"><path d="M16 4h3v16h-3zM4 4v16l11-8z"/></svg></button>
+</div>
+<div class="mode" role="group" aria-label="When a verse ends"><button data-m="wait">Wait for me</button><button data-m="repeat">Repeat</button><button data-m="flow">Keep going</button></div>
+</main>
+<script>
+// Audio is streamed one verse at a time from wisdomquotes.in (voice: Vagdhenu TTS by prathoshap).
+const BASE='https://pheysuesndqmmsogtdbt.supabase.co/storage/v1/object/public/wisdom-homepage/audio/bhagavad_gita/';
+const HOLD_MIN=20; // how long the lock screen controls stay alive between verses
+const COUNTS=[47,72,43,42,29,47,30,28,34,42,55,20,35,27,20,24,28,78];
+let T=COUNTS.map(n=>Array(n).fill('')); // verse text, filled in by loadText()
+const $=i=>document.getElementById(i), ms=navigator.mediaSession, pad=(n,w)=>String(n).padStart(w,'0');
+const LABEL={wait:'Waiting. Next moves on, play repeats the verse.',repeat:'Repeating this verse',flow:'Playing on through the chapter'};
+
+// iOS suspends a locked page as soon as its audio stops, and then Next does nothing.
+// So between verses the same audio element loops silence, which keeps the controls working.
+const SILENCE=(()=>{const n=8000*30,b=new DataView(new ArrayBuffer(44+n)),s=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+  s(0,'RIFF');b.setUint32(4,36+n,true);s(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);
+  b.setUint32(24,8000,true);b.setUint32(28,8000,true);b.setUint16(32,1,true);b.setUint16(34,8,true);s(36,'data');b.setUint32(40,n,true);
+  for(let i=44;i<44+n;i++)b.setUint8(i,128);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))})();
+
+const a=new Audio();a.preload='auto';
+let c=1,v=1,mode='wait',state='idle',heldAt=0; // state: idle | verse | hold
+const valid=(x,y)=>T[x-1]&&y>=1&&y<=T[x-1].length;
+function load(){let s={};try{s=JSON.parse(localStorage.gita||'{}')}catch{}
+  if(LABEL[s.mode])mode=s.mode;
+  const h=location.hash.match(/^#(\d+)[.-](\d+)$/),p=h?[+h[1],+h[2]]:[s.c,s.v];
+  if(valid(...p))[c,v]=p}
+function save(){try{localStorage.gita=JSON.stringify({c,v,mode})}catch{}}
+
+const cv=document.createElement('canvas');cv.width=cv.height=512;
+function meta(){if(!ms||!window.MediaMetadata)return;
+  const g=cv.getContext('2d');g.fillStyle='#06343c';g.fillRect(0,0,512,512);g.fillStyle='#f2f7f3';g.textAlign='center';g.textBaseline='middle';
+  g.font='700 190px -apple-system,system-ui,sans-serif';g.fillText(c+'.'+v,256,266,460);
+  ms.metadata=new MediaMetadata({title:'Gita '+c+'.'+v,artist:T[c-1][v-1].replace(/\n/g,' ')||'Bhagavad Gita',album:'Chapter '+c,artwork:[{src:cv.toDataURL('image/png'),sizes:'512x512',type:'image/png'}]})}
+function draw(note){
+  if($('vs').dataset.c!=c){$('vs').innerHTML=T[c-1].map((_,i)=>`<option>${i+1}</option>`).join('');$('vs').dataset.c=c}
+  $('ch').value=c;$('vs').value=v;$('text').textContent=T[c-1][v-1];
+  $('ico').setAttribute('d',state=='verse'?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4v16l13-8z');
+  $('play').setAttribute('aria-label',state=='verse'?'Pause':'Play');
+  document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==mode));
+  $('note').textContent=note??(state=='idle'?'':state=='hold'?LABEL.wait:mode=='wait'?'':LABEL[mode])}
+
+function start(src,loop){a.loop=loop;a.src=src;const p=a.play();
+  if(p)p.catch(e=>{if(e.name=='NotAllowedError'){state='idle';draw('Tap play to start')}})}
+function sing(){state='verse';start(`${BASE}bg_${pad(c,2)}_${pad(v,3)}.mp3`,false);meta();draw();save()}
+function hold(note){state='hold';heldAt=Date.now();start(SILENCE,true);meta();draw(note)}
+function go(d){let x=c,y=v+d;
+  if(y<1){x--;y=T[x-1]?.length}else if(y>T[x-1].length){x++;y=1}
+  if(!valid(x,y)){hold(d>0?'That was the last verse of the Gita.':'This is the first verse.');return}
+  c=x;v=y;sing()}
+const toggle=()=>state=='verse'?hold():sing();
+
+a.addEventListener('ended',()=>{if(state!='verse')return;mode=='repeat'?sing():mode=='flow'?go(1):hold()});
+a.addEventListener('error',()=>{if(state=='verse')hold('Could not load this verse. Check the connection and press play.')});
+a.addEventListener('timeupdate',()=>{if(state=='hold'&&Date.now()-heldAt>HOLD_MIN*6e4){state='idle';a.pause();draw()}});
+// A call, or another app taking over the audio, pauses us from outside.
+a.addEventListener('pause',()=>setTimeout(()=>{if(a.paused&&!a.ended&&state!='idle'){state='idle';draw()}},400));
+a.addEventListener('playing',()=>{if(state=='idle'){state=a.loop?'hold':'verse';draw()}});
+
+const on=(k,f)=>{try{ms?.setActionHandler(k,f)}catch{}};
+on('play',sing);on('pause',toggle);on('nexttrack',()=>go(1));on('previoustrack',()=>go(-1));
+on('seekforward',null);on('seekbackward',null); // otherwise iOS shows skip 10s in place of next
+
+$('ch').innerHTML=T.map((_,i)=>`<option>${i+1}</option>`).join('');
+$('play').onclick=toggle;$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
+$('ch').onchange=e=>{c=+e.target.value;v=1;sing()};
+$('vs').onchange=e=>{v=+e.target.value;sing()};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;save();draw()});
+addEventListener('hashchange',()=>{const h=location.hash.match(/^#(\d+)[.-](\d+)$/);if(h&&valid(+h[1],+h[2])){c=+h[1];v=+h[2];sing()}});
+load();draw();
+
+// Sanskrit text comes from the public gita/gita dataset and is then kept on the phone. Audio works without it.
+(async()=>{try{
+  let t;try{t=JSON.parse(localStorage.gitaText)}catch{}
+  if(!t){t=COUNTS.map(()=>[]);
+    for(const x of await (await fetch('https://raw.githubusercontent.com/gita/gita/main/data/verse.json')).json())
+      t[x.chapter_number-1][x.verse_number-1]=x.text.trim().replace(/[।॥|]+\s*\d+\s*[.।]\s*[\d-]+\s*[।॥|]*\s*$/,'॥').split('\n').map(s=>s.trim()).filter(Boolean).join('\n');
+    if(!t.every((a,i)=>a.length==COUNTS[i]))return;
+    try{localStorage.gitaText=JSON.stringify(t)}catch{}}
+  T=t;$('text').textContent=T[c-1][v-1];if(state!='idle')meta()}catch{}})();
+</script></body></html>
