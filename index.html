@@ -77,7 +77,8 @@ function draw(note){
   document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==mode));
   $('note').textContent=note??(state=='idle'?'':state=='hold'?LABEL.wait:mode=='wait'?'':LABEL[mode])}
 
-function start(src,loop){a.loop=loop;a.src=src;const p=a.play();
+let mark=null;
+function start(src,loop){mark=null;a.loop=loop;a.src=src;const p=a.play();
   if(p)p.catch(e=>{if(e.name=='NotAllowedError'){state='idle';draw('Tap play to start')}})}
 function sing(){state='verse';start(`${BASE}bg_${pad(c,2)}_${pad(v,3)}.mp3`,false);meta();draw();save()}
 function hold(note){state='hold';heldAt=Date.now();start(SILENCE,true);meta();draw(note)}
@@ -95,8 +96,18 @@ a.addEventListener('pause',()=>setTimeout(()=>{if(a.paused&&!a.ended&&state!='id
 a.addEventListener('playing',()=>{if(state=='idle'){state=a.loop?'hold':'verse';draw()}});
 
 const on=(k,f)=>{try{ms?.setActionHandler(k,f)}catch{}};
-on('play',sing);on('pause',toggle);on('nexttrack',()=>go(1));on('previoustrack',()=>go(-1));
-on('seekforward',null);on('seekbackward',null); // otherwise iOS shows skip 10s in place of next
+// iOS can ignore handlers that were set before any audio played, so set them again each time audio starts.
+function keys(){on('seekforward',null);on('seekbackward',null);
+  on('play',sing);on('pause',toggle);on('previoustrack',()=>go(-1));on('nexttrack',()=>go(1))}
+keys();a.addEventListener('playing',keys);
+
+// If iOS still shows 10 second skip buttons on the lock screen, treat those jumps as next and previous.
+a.addEventListener('timeupdate',()=>{if(!a.seeking)mark={t:a.currentTime,at:Date.now()}});
+a.addEventListener('seeking',()=>{if(!mark||!document.hidden||state=='idle')return;
+  const t=a.currentTime,was=mark.t+(a.paused?0:(Date.now()-mark.at)/1000),jump=t-was;
+  if(state=='hold'&&t<1&&was>a.duration-2)return; // the silence looping
+  const fwd=Math.abs(jump-10)<2.5||(jump>.7&&t>a.duration-.5),back=Math.abs(jump+10)<2.5||(jump<-.7&&t<.3);
+  if(fwd)go(1);else if(back)go(-1)});
 
 $('ch').innerHTML=T.map((_,i)=>`<option>${i+1}</option>`).join('');
 $('play').onclick=toggle;$('next').onclick=()=>go(1);$('prev').onclick=()=>go(-1);
